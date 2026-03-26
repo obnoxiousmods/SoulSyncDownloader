@@ -2,7 +2,7 @@ app:
   debug: false
   host: 0.0.0.0
   port: 8000
-  secret_key: 8f29b019217a0dcf1f99f96f5619c804060451f8131c411ea3eeb6f6efdfb154
+  secret_key: 32e4bdc7ad031aa903ccb7e45d92229a3f509a2b52c7f23eec00c71fdb55c0c1
   setup_complete: false
 database:
   database: soulsync

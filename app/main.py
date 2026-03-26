@@ -28,26 +28,26 @@ async def homepage(request: Request):
     config = get_config()
     if not config["app"].get("setup_complete"):
         return RedirectResponse("/setup")
-    return templates.TemplateResponse("index.html", {"request": request, "config": config})
+    return templates.TemplateResponse(request, "index.html", {"config": config})
 
 
 async def downloads_page(request: Request):
     config = get_config()
     if not config["app"].get("setup_complete"):
         return RedirectResponse("/setup")
-    return templates.TemplateResponse("downloads.html", {"request": request, "config": config})
+    return templates.TemplateResponse(request, "downloads.html", {"config": config})
 
 
 async def admin_page(request: Request):
     config = get_config()
     if not config["app"].get("setup_complete"):
         return RedirectResponse("/setup")
-    return templates.TemplateResponse("admin.html", {"request": request, "config": config})
+    return templates.TemplateResponse(request, "admin.html", {"config": config})
 
 
 async def setup_page(request: Request):
     config = get_config()
-    return templates.TemplateResponse("setup.html", {"request": request, "config": config})
+    return templates.TemplateResponse(request, "setup.html", {"config": config})
 
 
 async def periodic_sync():

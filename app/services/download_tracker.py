@@ -129,8 +129,14 @@ async def sync_with_slskd(slskd_client) -> int:
                 }
                 status = status_map.get(state, "unknown")
                 bytes_transferred = file.get("bytesTransferred", 0)
-                size = file.get("size", 1) or 1
-                progress = round((bytes_transferred / size) * 100, 1)
+                size = file.get("size") or 0
+                if size <= 0:
+                    logger.warning(
+                        "File size missing or zero for slskd file_id=%s; progress will be 0", file_id
+                    )
+                    progress = 0.0
+                else:
+                    progress = round((bytes_transferred / size) * 100, 1)
                 query = "FOR doc IN downloads FILTER doc.slskd_id == @id RETURN doc._key"
                 cursor = await db.aql.execute(query, bind_vars={"id": file_id})
                 keys = [k async for k in cursor]

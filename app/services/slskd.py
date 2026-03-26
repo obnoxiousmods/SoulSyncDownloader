@@ -37,6 +37,7 @@ class SlskdClient:
 
     async def search(self, query: str, filters: dict = None) -> dict:
         """Start a search and poll for results."""
+        POLL_INTERVAL_SECONDS = 0.5
         client = self._get_client()
         payload = {
             "searchText": query,
@@ -47,9 +48,10 @@ class SlskdClient:
         search_data = resp.json()
         search_id = search_data.get("id")
         timeout = filters.get("search_timeout", 10) if filters else 10
+        poll_iterations = int(timeout / POLL_INTERVAL_SECONDS)
         data = search_data
-        for _ in range(timeout * 2):
-            await asyncio.sleep(0.5)
+        for _ in range(poll_iterations):
+            await asyncio.sleep(POLL_INTERVAL_SECONDS)
             result_resp = await client.get(
                 f"/api/v0/searches/{search_id}", params={"includeResponses": True}
             )

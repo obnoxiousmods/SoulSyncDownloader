@@ -166,8 +166,8 @@
     if (nextBtn) {
       nextBtn.addEventListener('click', () => {
         if (currentStep === 4) {
-          // Populate summary before completing
-          setTimeout(() => {
+          // Populate summary on the next animation frame, after the step transition completes
+          requestAnimationFrame(() => {
             const url    = document.getElementById('setupSlskdUrl')?.value || '—';
             const dbHost = document.getElementById('setupDbHost')?.value || 'localhost';
             const dbPort = document.getElementById('setupDbPort')?.value || '8529';
@@ -179,7 +179,7 @@
             if (su)  su.textContent  = url;
             if (sd)  sd.textContent  = `${dbHost}:${dbPort}/${dbName}`;
             if (sdr) sdr.textContent = dir;
-          }, 100);
+          });
         }
       });
     }
