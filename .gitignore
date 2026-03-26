@@ -205,3 +205,6 @@ cython_debug/
 marimo/_static/
 marimo/_lsp/
 __marimo__/
+
+# SoulSync — local config contains generated secrets, never commit
+config.yaml

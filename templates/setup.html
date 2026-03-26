@@ -160,23 +160,24 @@
 
 <script src="/static/js/app.js"></script>
 <script>
-  // Update summary values when reaching final step
-  const nextBtn = document.getElementById('nextBtn');
+  // Update summary values when reaching the final step
+  document.addEventListener('DOMContentLoaded', () => {
+    const nextBtn = document.getElementById('nextBtn');
     if (nextBtn) {
       nextBtn.addEventListener('click', () => {
         if (currentStep === 4) {
           // Populate summary before completing
           setTimeout(() => {
-            const url = document.getElementById('setupSlskdUrl')?.value || '—';
+            const url    = document.getElementById('setupSlskdUrl')?.value || '—';
             const dbHost = document.getElementById('setupDbHost')?.value || 'localhost';
             const dbPort = document.getElementById('setupDbPort')?.value || '8529';
             const dbName = document.getElementById('setupDbName')?.value || 'soulsync';
             const dir    = document.getElementById('setupDownloadDir')?.value || '/music/downloads';
-            const su = document.getElementById('summarySlskdUrl');
-            const sd = document.getElementById('summaryDb');
-            const sdr= document.getElementById('summaryDir');
-            if (su) su.textContent = url;
-            if (sd) sd.textContent = `${dbHost}:${dbPort}/${dbName}`;
+            const su  = document.getElementById('summarySlskdUrl');
+            const sd  = document.getElementById('summaryDb');
+            const sdr = document.getElementById('summaryDir');
+            if (su)  su.textContent  = url;
+            if (sd)  sd.textContent  = `${dbHost}:${dbPort}/${dbName}`;
             if (sdr) sdr.textContent = dir;
           }, 100);
         }
