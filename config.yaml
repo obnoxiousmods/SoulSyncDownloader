@@ -1,0 +1,24 @@
+app:
+  debug: false
+  host: 0.0.0.0
+  port: 8000
+  secret_key: e38654269c8e11a7d215bac608a3e6b3d822de29af05bf354eb67d695e8af932
+  setup_complete: false
+database:
+  database: soulsync
+  host: localhost
+  password: ''
+  port: 8529
+  username: root
+search:
+  default_results_limit: 50
+  max_results_limit: 200
+  search_timeout: 10
+slskd:
+  api_key: ''
+  base_url: http://localhost:5030
+  download_dir: /music/downloads
+  timeout: 30
+ui:
+  items_per_page: 25
+  theme: dark

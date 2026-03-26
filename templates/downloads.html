@@ -1,0 +1,82 @@
+{% extends "base.html" %}
+{% block title %}Downloads — SoulSync Downloader{% endblock %}
+
+{% block content %}
+<!-- Page Header -->
+<div class="page-header">
+  <h1 class="page-title">📥 Downloads</h1>
+  <button class="btn btn-secondary" id="syncBtn">🔄 Sync</button>
+</div>
+
+<!-- Stats Cards -->
+<div class="stats-grid">
+  <div class="stat-card">
+    <div class="stat-icon purple">📦</div>
+    <div class="stat-info">
+      <div class="stat-value" id="statTotal">—</div>
+      <div class="stat-label">Total Downloads</div>
+    </div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-icon blue">⬇️</div>
+    <div class="stat-info">
+      <div class="stat-value" id="statInProgress">—</div>
+      <div class="stat-label">In Progress</div>
+    </div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-icon green">✅</div>
+    <div class="stat-info">
+      <div class="stat-value" id="statCompleted">—</div>
+      <div class="stat-label">Completed</div>
+    </div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-icon red">❌</div>
+    <div class="stat-info">
+      <div class="stat-value" id="statFailed">—</div>
+      <div class="stat-label">Failed</div>
+    </div>
+  </div>
+</div>
+
+<!-- Filters -->
+<div class="filter-bar">
+  <select id="statusFilter">
+    <option value="">All Statuses</option>
+    <option value="queued">Queued</option>
+    <option value="in_progress">In Progress</option>
+    <option value="completed">Completed</option>
+    <option value="failed">Failed</option>
+    <option value="cancelled">Cancelled</option>
+  </select>
+  <input type="text" id="searchFilter" placeholder="🔍 Filter by filename…" style="max-width:280px;">
+</div>
+
+<!-- Downloads Table -->
+<div style="padding: 0 24px 24px;">
+  <div class="table-container">
+    <table>
+      <thead>
+        <tr>
+          <th>Filename</th>
+          <th>User</th>
+          <th>Size</th>
+          <th>Status</th>
+          <th>Progress</th>
+          <th>Started</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody id="downloadsBody">
+        <tr class="loading-row">
+          <td colspan="7" style="text-align:center;padding:48px;">
+            <div class="spinner" style="width:32px;height:32px;border-width:3px;display:inline-block;"></div>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <div id="pagination" class="pagination"></div>
+</div>
+{% endblock %}

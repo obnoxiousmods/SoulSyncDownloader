@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block title %}SoulSync Downloader{% endblock %}</title>
+  <link rel="stylesheet" href="/static/css/main.css">
+  <script>
+    // Prevent theme flash
+    (function() {
+      var t = localStorage.getItem('ss-theme') || 'dark';
+      document.documentElement.setAttribute('data-theme', t);
+    })();
+  </script>
+</head>
+<body>
+
+{% block navbar %}
+<nav class="navbar">
+  <a href="/" class="nav-logo">
+    <div class="logo-icon">🎵</div>
+    SoulSync
+  </a>
+  <div class="nav-links">
+    <a href="/" class="nav-link"><span>🔍</span> <span>Search</span></a>
+    <a href="/downloads" class="nav-link"><span>📥</span> <span>Downloads</span></a>
+    <a href="/admin" class="nav-link"><span>⚙️</span> <span>Admin</span></a>
+  </div>
+  <div class="nav-actions">
+    <button id="themeToggle" class="btn-icon" title="Toggle theme">☀️</button>
+  </div>
+</nav>
+{% endblock %}
+
+<main>
+  {% block content %}{% endblock %}
+</main>
+
+<footer>
+  <p>SoulSync Downloader — Powered by <a href="https://github.com/slskd/slskd" style="color:var(--accent-purple)">slskd</a></p>
+</footer>
+
+<div id="loadingOverlay" class="loading-overlay">
+  <div class="spinner"></div>
+</div>
+
+<div id="toastContainer" class="toast-container"></div>
+
+<script src="/static/js/app.js"></script>
+{% block extra_scripts %}{% endblock %}
+</body>
+</html>

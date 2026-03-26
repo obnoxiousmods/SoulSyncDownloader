@@ -1,0 +1,148 @@
+{% extends "base.html" %}
+{% block title %}Admin — SoulSync Downloader{% endblock %}
+
+{% block content %}
+<div class="page-header">
+  <h1 class="page-title">⚙️ Admin Panel</h1>
+</div>
+
+<div class="admin-layout">
+  <!-- Sidebar -->
+  <aside class="admin-sidebar" id="adminSidebar">
+    <a class="sidebar-item" data-section="connection" onclick="showAdminSection('connection')">🔌 Connection</a>
+    <a class="sidebar-item" data-section="downloads" onclick="showAdminSection('downloads')">📁 Downloads</a>
+    <a class="sidebar-item" data-section="database" onclick="showAdminSection('database')">🗄️ Database</a>
+    <a class="sidebar-item" data-section="ui" onclick="showAdminSection('ui')">🎨 Interface</a>
+    <a class="sidebar-item" data-section="search" onclick="showAdminSection('search')">🔍 Search</a>
+    <a class="sidebar-item" data-section="system" onclick="showAdminSection('system')">💻 System</a>
+  </aside>
+
+  <!-- Content -->
+  <div class="admin-content">
+
+    <!-- Connection Settings -->
+    <div class="card settings-section active" id="section-connection">
+      <div class="section-title">🔌 slskd Connection</div>
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label" for="cfgSlskdUrl">slskd Base URL</label>
+          <input type="url" id="cfgSlskdUrl" placeholder="http://localhost:5030">
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="cfgSlskdTimeout">Timeout (seconds)</label>
+          <input type="number" id="cfgSlskdTimeout" placeholder="30" min="5" max="300">
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label" for="cfgSlskdKey">API Key</label>
+          <input type="password" id="cfgSlskdKey" placeholder="Enter API key">
+        </div>
+      </div>
+      <button class="btn btn-secondary" onclick="testAdminSlskd()">🔌 Test Connection</button>
+      <div id="slskdTestResult" class="test-result"></div>
+    </div>
+
+    <!-- Download Settings -->
+    <div class="card settings-section" id="section-downloads">
+      <div class="section-title">📁 Download Settings</div>
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label" for="cfgSlskdDir">Download Directory</label>
+          <input type="text" id="cfgSlskdDir" placeholder="/music/downloads">
+        </div>
+      </div>
+      <p class="text-muted text-small mt-2">The directory where slskd saves downloaded files. This must match the directory configured in slskd.</p>
+    </div>
+
+    <!-- Database Settings -->
+    <div class="card settings-section" id="section-database">
+      <div class="section-title">🗄️ Database Settings</div>
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label" for="cfgDbHost">Host</label>
+          <input type="text" id="cfgDbHost" placeholder="localhost">
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="cfgDbPort">Port</label>
+          <input type="number" id="cfgDbPort" placeholder="8529" min="1" max="65535">
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label" for="cfgDbUser">Username</label>
+          <input type="text" id="cfgDbUser" placeholder="root">
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="cfgDbPass">Password</label>
+          <input type="password" id="cfgDbPass" placeholder="Password">
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label" for="cfgDbName">Database Name</label>
+          <input type="text" id="cfgDbName" placeholder="soulsync">
+        </div>
+      </div>
+      <button class="btn btn-secondary" onclick="testAdminDb()">🔌 Test Connection</button>
+      <div id="dbTestResult" class="test-result"></div>
+    </div>
+
+    <!-- UI Settings -->
+    <div class="card settings-section" id="section-ui">
+      <div class="section-title">🎨 Interface Settings</div>
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label" for="cfgUiTheme">Theme</label>
+          <select id="cfgUiTheme">
+            <option value="dark">Dark</option>
+            <option value="light">Light</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="cfgUiPerPage">Items Per Page</label>
+          <input type="number" id="cfgUiPerPage" placeholder="25" min="5" max="200">
+        </div>
+      </div>
+    </div>
+
+    <!-- Search Settings -->
+    <div class="card settings-section" id="section-search">
+      <div class="section-title">🔍 Search Settings</div>
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label" for="cfgSearchLimit">Default Results Limit</label>
+          <input type="number" id="cfgSearchLimit" placeholder="50" min="1" max="500">
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="cfgSearchMax">Max Results Limit</label>
+          <input type="number" id="cfgSearchMax" placeholder="200" min="1" max="1000">
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label" for="cfgSearchTimeout">Search Timeout (seconds)</label>
+          <input type="number" id="cfgSearchTimeout" placeholder="10" min="1" max="120">
+        </div>
+      </div>
+    </div>
+
+    <!-- System Info -->
+    <div class="card settings-section" id="section-system">
+      <div class="section-title">💻 System Info</div>
+      <div id="sysInfo">
+        <div class="empty-state" style="padding:24px 0;">
+          <p>Loading system information…</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Save Bar -->
+    <div class="save-bar">
+      <button class="btn btn-secondary" onclick="loadAdminConfig()">↩ Reset</button>
+      <button class="btn btn-primary" id="saveConfigBtn" onclick="saveAdminConfig()">💾 Save All</button>
+    </div>
+
+  </div>
+</div>
+{% endblock %}

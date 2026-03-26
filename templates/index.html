@@ -1,0 +1,79 @@
+{% extends "base.html" %}
+{% block title %}Search — SoulSync Downloader{% endblock %}
+
+{% block content %}
+<!-- Hero / Search -->
+<section class="hero">
+  <div class="hero-content">
+    <h1>Discover Music</h1>
+    <p>Search the Soulseek network and download the music you love</p>
+    <div class="search-bar">
+      <div class="search-input-wrap">
+        <span class="search-icon">🔍</span>
+        <input type="text" id="searchQuery" placeholder="Artist, album, track…" autocomplete="off" spellcheck="false">
+      </div>
+      <button class="btn btn-primary btn-lg" id="searchBtn">🔍 Search</button>
+      <button class="btn btn-secondary btn-lg" id="toggleFilters">▼ Filters</button>
+    </div>
+  </div>
+</section>
+
+<!-- Advanced Filters -->
+<div class="filters-panel" id="filtersPanel">
+  <div class="filters-grid">
+    <div class="form-group">
+      <label class="form-label" for="filterFileType">File Type</label>
+      <select id="filterFileType">
+        <option value="audio">Audio Files</option>
+        <option value="any">Any</option>
+      </select>
+    </div>
+    <div class="form-group">
+      <label class="form-label" for="filterMinBitrate">Min Bitrate (kbps)</label>
+      <input type="number" id="filterMinBitrate" placeholder="e.g. 192" min="0" max="9999">
+    </div>
+    <div class="form-group">
+      <label class="form-label" for="filterMaxSize">Max Size (MB)</label>
+      <input type="number" id="filterMaxSize" placeholder="e.g. 50" min="0">
+    </div>
+    <div class="form-group">
+      <label class="form-label" for="filterMinSpeed">Min Speed (KB/s)</label>
+      <input type="number" id="filterMinSpeed" placeholder="e.g. 100" min="0">
+    </div>
+    <div class="form-group">
+      <label class="form-label" for="filterResultsLimit">Results Limit</label>
+      <input type="number" id="filterResultsLimit" placeholder="{{ config.search.default_results_limit }}" min="1" max="{{ config.search.max_results_limit }}">
+    </div>
+  </div>
+</div>
+
+<!-- Results -->
+<div class="results-section">
+  <p class="result-count" id="resultCount"></p>
+  <div class="table-container">
+    <table>
+      <thead>
+        <tr>
+          <th data-sort="username" onclick="sortResults('username')">User</th>
+          <th data-sort="filename" onclick="sortResults('filename')">Filename</th>
+          <th data-sort="size" onclick="sortResults('size')">Size</th>
+          <th data-sort="bitrate" onclick="sortResults('bitrate')">Bitrate</th>
+          <th data-sort="speed" onclick="sortResults('speed')">Speed (KB/s)</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody id="resultsBody">
+        <tr>
+          <td colspan="6">
+            <div class="empty-state">
+              <div class="empty-icon">🎵</div>
+              <h3>Ready to search</h3>
+              <p>Enter a query above to search the Soulseek network</p>
+            </div>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}
